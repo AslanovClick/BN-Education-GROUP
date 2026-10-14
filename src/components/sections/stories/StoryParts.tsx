@@ -29,6 +29,7 @@ export function StoryCard({ story }: { story: Story }) {
           placeholder="blur"
           className="object-cover transition-transform duration-[1200ms] ease-out-soft group-hover/card:scale-[1.05]"
         />
+        {story.video && <PlayBadge size="sm" />}
       </div>
       <div className="flex flex-1 flex-col p-6">
         <StoryMeta story={story} />
@@ -42,8 +43,18 @@ export function StoryCard({ story }: { story: Story }) {
   );
 }
 
-/** Play button over the main photo of a video story (story page only — cards stay clean). */
-export function PlayBadge({ size = "md" }: { size?: "md" | "lg" }) {
+/** Play button over a video story photo: `sm` on cards (small, frosted), `lg` on the story page. */
+export function PlayBadge({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
+  if (size === "sm") {
+    // Cards: a small frosted button that marks the story as a video without covering the photo
+    return (
+      <span aria-hidden className="absolute inset-0 flex items-center justify-center">
+        <span className="inline-flex size-12 items-center justify-center rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md transition-[transform,background-color] duration-500 ease-out-soft group-hover/card:scale-110 group-hover/card:bg-white/40">
+          <Play weight="fill" size={18} />
+        </span>
+      </span>
+    );
+  }
   return (
     <span aria-hidden className="absolute inset-0 flex items-center justify-center bg-ink-950/15 transition-colors duration-500 group-hover/card:bg-ink-950/25">
       <span

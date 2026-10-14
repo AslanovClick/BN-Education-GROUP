@@ -26,7 +26,7 @@ type Props = {
 
 /**
  * Package card. No prices — the name carries the accent and the CTA asks for a price.
- * Featured: a stronger frame in the package's own colour and a soft shadow, never a filled surface.
+ * Featured: a stronger frame in the package's own colour — no shadow, never a filled surface.
  */
 export function TierCard({ tier, index, variant = "compact" }: Props) {
   const [open, setOpen] = useState(false);
@@ -48,7 +48,7 @@ export function TierCard({ tier, index, variant = "compact" }: Props) {
       className={cn(
         "relative flex h-full w-full flex-col overflow-hidden rounded-md bg-white transition-[border-color,box-shadow] duration-500 ease-out-soft",
         tier.featured
-          ? cn("border-[1.5px] shadow-[0_14px_30px_-22px_rgb(29_15_51/0.4)] lg:shadow-[0_28px_60px_-34px_rgb(29_15_51/0.45)]", tone.border)
+          ? cn("border-[1.5px]", tone.border)
           : "border border-gold-300/70 hover:border-gold-500",
       )}
     >
