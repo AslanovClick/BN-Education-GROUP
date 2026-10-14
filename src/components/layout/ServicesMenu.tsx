@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, CaretDown } from "@phosphor-icons/react/ssr";
+import { CaretDown, SquaresFour } from "@phosphor-icons/react/ssr";
 import { Icon } from "@/components/ui/Icon";
 import { EASE_OUT } from "@/components/motion/Reveal";
 import type { NavItem } from "@/content/site";
@@ -26,7 +26,11 @@ export function ServicesMenu({ item, active, pathname }: { item: NavItem; active
   const rootRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const panelId = useId();
-  const children = item.children ?? [];
+  // "All services" leads the grid (top-left), followed by the service pages
+  const children = [
+    { label: "All services", href: item.href, text: "Every service, in one place", icon: SquaresFour },
+    ...(item.children ?? []),
+  ];
 
   const show = () => {
     clearTimeout(closeTimer.current);
@@ -96,7 +100,7 @@ export function ServicesMenu({ item, active, pathname }: { item: NavItem; active
             <div className="w-[600px] overflow-hidden rounded-md border border-ink-800/8 bg-white text-ink-800 shadow-[0_24px_60px_-24px_rgb(13_7_22/0.4)]">
               <ul className="grid grid-cols-2 gap-1 p-2">
                 {children.map((child) => {
-                  const current = pathname.startsWith(child.href);
+                  const current = child.href === item.href ? pathname === item.href : pathname.startsWith(child.href);
                   return (
                     <li key={child.href}>
                       <SiteLink
@@ -119,16 +123,6 @@ export function ServicesMenu({ item, active, pathname }: { item: NavItem; active
                   );
                 })}
               </ul>
-              <div className="flex items-center justify-between gap-4 border-t border-ink-800/8 bg-sand-50/70 px-6 py-3.5">
-                <p className="text-body-sm text-muted">Summer programmes, family support and more</p>
-                <SiteLink
-                  href={item.href}
-                  className="group/all inline-flex items-center gap-1.5 text-sm font-semibold text-gold-700"
-                >
-                  All services
-                  <Icon icon={ArrowRight} size={16} className="transition-transform duration-300 ease-out-soft group-hover/all:translate-x-1" />
-                </SiteLink>
-              </div>
             </div>
           </motion.div>
         )}

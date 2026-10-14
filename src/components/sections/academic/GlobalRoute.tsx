@@ -17,12 +17,8 @@ export function GlobalRoute() {
             <Eyebrow>BN Global Academic Route</Eyebrow>
             <h2 className="mt-3 text-h2 text-balance text-ink-800">What the Route Includes</h2>
             <p className="mt-4 max-w-[460px] text-lead text-pretty text-muted">{globalRoute.goal}</p>
-            <p className="mt-6 flex items-baseline gap-2 text-ink-800">
-              <span className="text-[32px] font-bold tracking-[-0.02em]">€15,000</span>
-              <span className="text-body-sm text-muted">/ academic year</span>
-            </p>
-            <Button href={routes.consultation} variant="outline-gold" size="md" className="mt-6">
-              Discuss the Route
+            <Button href={routes.consultation} variant="outline-gold" size="md" className="mt-8">
+              Request a price
             </Button>
           </Reveal>
 

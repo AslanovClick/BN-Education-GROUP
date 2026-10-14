@@ -41,13 +41,15 @@ export default function AcademicSupportPage() {
           title="Three Levels of Support"
           description="From a curator on weekdays to a year-long route that shapes your child’s direction — choose how closely we stay involved."
           tiers={academicTiers}
+          variant="full"
         />
+        <CompareSection tiers={academicTiers} rows={academicCompare} className="bg-white" />
         <HowItWorksSection
           tiers={academicTiers}
           flows={academicFlows}
           description="The rhythm of each package through the academic year — what happens every week, every month and by the end of the year."
+          className="bg-sand-50"
         />
-        <CompareSection tiers={academicTiers} rows={academicCompare} />
         <GlobalRoute />
         <OtherServices current={routes.academicSupport} className="bg-sand-50" />
         <FirstMeetingCta />

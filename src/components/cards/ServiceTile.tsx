@@ -12,10 +12,11 @@ const interactive = "hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-[
 /**
  * Compact service tile: photo on the left, icon + title + a two-line summary on the right.
  * The whole tile is the link. `linked={false}` renders it static (e.g. a service without its own page).
+ * `warm` gives the alternate, slightly golden tone used to break up the grid.
  */
-export function ServiceTile({ service, linked = true }: { service: Service; linked?: boolean }) {
+export function ServiceTile({ service, linked = true, warm = false }: { service: Service; linked?: boolean; warm?: boolean }) {
   return (
-    <article className={cn(shell, linked && interactive)}>
+    <article className={cn(shell, linked && interactive, warm && "bg-[#fbf6ea]")}>
       <div className="relative w-28 shrink-0 overflow-hidden bg-sand-100 sm:w-36 lg:w-[32%] lg:max-w-[150px]">
         <Image
           src={service.image}

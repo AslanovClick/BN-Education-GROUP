@@ -12,6 +12,7 @@ export function TiersSection({
   description,
   tiers,
   note,
+  variant,
   className,
 }: {
   eyebrow?: string;
@@ -19,6 +20,7 @@ export function TiersSection({
   description?: ReactNode;
   tiers: Tier[];
   note?: ReactNode;
+  variant?: "compact" | "full";
   className?: string;
 }) {
   return (
@@ -27,7 +29,7 @@ export function TiersSection({
         <Reveal>
           <SectionHeading align="center" eyebrow={eyebrow} title={title} description={description} className="mx-auto" />
         </Reveal>
-        <TierGrid tiers={tiers} className="mt-10 lg:mt-14" />
+        <TierGrid tiers={tiers} variant={variant} className="mt-10 lg:mt-14" />
         {note && <p className="mx-auto mt-6 max-w-[640px] text-center text-body-sm text-subtle">{note}</p>}
       </div>
     </section>

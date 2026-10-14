@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Play } from "@phosphor-icons/react/ssr";
 import { TextLink } from "@/components/ui/TextLink";
 import { storyHref, type Story } from "@/content/stories";
 import { cn } from "@/lib/cn";
@@ -34,9 +35,27 @@ export function StoryCard({ story }: { story: Story }) {
         <h3 className="mt-3 text-h3 text-ink-800">{story.title}</h3>
         <p className="mt-2 line-clamp-3 text-body-sm text-muted">{story.excerpt}</p>
         <TextLink href={storyHref(story.slug)} className="mt-auto self-start pt-5 after:absolute after:inset-0">
-          Read the story
+          {story.video ? "Watch the story" : "Read the story"}
         </TextLink>
       </div>
     </article>
+  );
+}
+
+/** Play button over the main photo of a video story (story page only — cards stay clean). */
+export function PlayBadge({ size = "md" }: { size?: "md" | "lg" }) {
+  return (
+    <span aria-hidden className="absolute inset-0 flex items-center justify-center bg-ink-950/15 transition-colors duration-500 group-hover/card:bg-ink-950/25">
+      <span
+        className={cn(
+          "inline-flex items-center justify-center rounded-full bg-white/90 text-ink-800 shadow-[0_12px_30px_-10px_rgb(13_7_22/0.5)] backdrop-blur-sm transition-[transform,background-color] duration-500 ease-out-soft group-hover/card:scale-110 group-hover/card:bg-gold-500",
+          size === "lg" ? "size-20" : "size-16",
+        )}
+      >
+        {/* Phosphor's glyph is already offset right inside its box, so no extra nudge —
+            the triangle's centre of mass now sits on the circle's centre */}
+        <Play weight="fill" size={size === "lg" ? 28 : 22} />
+      </span>
+    </span>
   );
 }

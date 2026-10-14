@@ -46,15 +46,17 @@ export default function UniversityAdmissionsPage() {
           description="Bachelor’s and Master’s programmes in the UK, the US and Europe. A strategy built on your child’s strengths, an audit by a current admissions officer and a team of three curators until enrolment."
           image={heroImage}
         />
+        {/* Packages first, then the comparison; backgrounds alternate sand / white below */}
+        <AdmissionPackages />
+        <CompareSection tiers={admissionTiers} rows={admissionCompare} notes={compareNotes} className="bg-white" />
         <Manifesto eyebrow="Bachelor’s · Master’s" title={manifesto.title} text={manifesto.text} stats={admissionStats} />
         <HowWeWork />
-        <AdmissionPackages />
         <HowItWorksSection
           tiers={admissionTiers}
           flows={admissionFlows}
           description="What happens, and when, from the first meeting to the day your child moves."
+          className="bg-sand-50"
         />
-        <CompareSection tiers={admissionTiers} rows={admissionCompare} notes={compareNotes} />
         <Extras />
         <Conditions />
         <OtherServices current={routes.universityAdmissions} />

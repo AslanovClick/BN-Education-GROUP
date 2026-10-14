@@ -11,17 +11,12 @@ export function Programmes({ className = "bg-sand-50" }: { className?: string })
       eyebrow="Summer opportunities"
       title="Short & Summer Programmes"
       description={
-        <>
-          <p>
-            We do not choose programmes simply to fill the holidays. Every experience is selected as part of your
-            child’s long-term education strategy.
-          </p>
-          <p className="mt-2">
-            Options include programmes at leading universities, boarding school preparation, academic holiday
-            programmes, language immersion and career exploration in medicine, engineering, business and the arts.
-          </p>
-        </>
+        <p>
+          We never choose programmes just to fill the holidays. Each one supports your child’s long-term strategy — from
+          university programmes and boarding preparation to languages and career exploration.
+        </p>
       }
+      header="end"
       label="Short and summer programmes"
       className={className}
       itemClassName={ITEM}

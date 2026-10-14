@@ -4,13 +4,14 @@ import { Icon } from "@/components/ui/Icon";
 import { TextLink } from "@/components/ui/TextLink";
 import { SectionHeading } from "@/components/ui/Typography";
 import { extras } from "@/content/admissions";
+import { cn } from "@/lib/cn";
 import { routes } from "@/content/site";
 import { Diamond } from "@/components/ui/Diamond";
 
 /** "Additionally": BN tutors, exam preparation and summer programmes. */
-export function Extras() {
+export function Extras({ className }: { className?: string }) {
   return (
-    <section className="section-y bg-white">
+    <section className={cn("section-y bg-white", className)}>
       <div className="container-page">
         <Reveal>
           <SectionHeading

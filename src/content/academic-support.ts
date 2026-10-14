@@ -8,12 +8,10 @@ import type { CompareRow, Tier, TierFlow } from "./tiers";
 export const academicTiers: Tier[] = [
   {
     id: "smart",
+    tone: "gold",
     name: "Smart Academic Support",
-    price: "€6,000",
-    priceNote: "/ year",
     headline: "A curator on weekdays and a clear view of your child’s progress.",
     meta: ["Mon – Fri, 9:00 – 18:00 EET", "Monthly school report"],
-    highlights: ["A curator Mon–Fri, 9:00–18:00 EET", "Grades monitored by an Academic Advisor", "Tutors appointed and supervised", "A school report every month"],
     includes: [
       "An academic curator and support with everyday matters throughout the academic year (Mon–Fri, 9:00–18:00 EET)",
       "An Academic Advisor throughout the year, monitoring progress and grades",
@@ -30,12 +28,10 @@ export const academicTiers: Tier[] = [
   },
   {
     id: "royal",
+    tone: "plum",
     name: "Royal Academic Support",
-    price: "€10,000",
-    priceNote: "/ year",
     headline: "Daily oversight — attendance, progress and behaviour — with a curator available 24/7.",
     meta: ["Curator available 24/7", "Weekly school check-in"],
-    highlights: ["A curator available 24/7", "A weekly check of the school situation", "Parent meetings attended for you", "Summer programmes arranged"],
     includes: [
       "An academic curator and support with everyday matters throughout the academic year — 24/7",
       "An Academic Advisor throughout the year, monitoring progress and grades",
@@ -54,12 +50,10 @@ export const academicTiers: Tier[] = [
   },
   {
     id: "global-route",
+    tone: "ink",
     name: "BN Global Academic Route",
-    price: "€15,000",
-    priceNote: "/ academic year",
     headline: "Individual guidance that takes charge of your child’s whole educational path.",
     meta: ["Weekly call with your child", "Full monthly report"],
-    highlights: ["A personal curator and weekly calls", "Career orientation test with Oksana", "Strengths and a future direction", "A full monthly report with next month’s plan"],
     includes: [
       "A personal academic curator",
       "Control of academic results, with certified tutors when needed",
@@ -165,7 +159,6 @@ export const academicFlows: TierFlow[] = [
 ];
 
 export const academicCompare: CompareRow[] = [
-  { label: "Price per year", values: ["€6,000", "€10,000", "€15,000"] },
   { label: "Curator availability", values: ["Mon–Fri, 9:00–18:00 EET", "24/7", "Personal curator, weekly calls"] },
   { label: "Academic Advisor, grade monitoring", values: [true, true, true] },
   { label: "Contact with the school", values: ["Monthly report", "Weekly check-in", "Ongoing, with teacher feedback"] },

@@ -1,23 +1,23 @@
 /** Shared shapes for package tiers (University Admissions, Academic Support, Boarding Schools). */
 
+export type TierTone = "gold" | "plum" | "ink";
+
 export type TierItem = string | { text: string; sub: string[] };
 
 export type Tier = {
   id: string;
   name: string;
-  /** Display price, e.g. "€10,000" — or "On request". */
-  price: string;
-  /** Small text after the price, e.g. "/ year". */
-  priceNote?: string;
+  /** Colour accent of the package (header band, ticks). Prices are given on request. */
+  tone: TierTone;
   /** One-line promise under the price. */
   headline: string;
   /** Short facts shown in one line (start, reports…). */
   meta: string[];
-  /** Four key points shown on the card; the full list stays behind "Everything included". */
-  highlights: string[];
   /** Lead-in above the list, e.g. "Everything in Smart Uni, plus:". */
   intro?: string;
   includes: TierItem[];
+  /** Short one-line inclusions for the compact card (falls back to `includes`). */
+  summary?: string[];
   /** "Who it suits" copy — shown in "How it works". */
   suits?: string;
   footnotes?: string[];

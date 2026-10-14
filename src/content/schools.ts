@@ -4,6 +4,8 @@ import uniOxford from "@/assets/images/services/uni-oxford.jpg";
 import uniCambridge from "@/assets/images/services/uni-cambridge.jpg";
 import uniYale from "@/assets/images/services/uni-yale.jpg";
 import uniHarvard from "@/assets/images/services/uni-harvard.jpg";
+import uniPrinceton from "@/assets/images/services/uni-princeton.jpg";
+import uniEth from "@/assets/images/services/uni-eth.jpg";
 import campAlpine from "@/assets/images/services/camp-alpine.jpg";
 import campBusiness from "@/assets/images/services/camp-business.jpg";
 import campFlorence from "@/assets/images/services/camp-florence.jpg";
@@ -219,6 +221,36 @@ export const universities: Institution[] = [
       { label: "Study", value: "Bachelor’s, Master’s" },
       { label: "Applications", value: "Common App" },
       { label: "Tuition from", value: "$35,760 / year" },
+    ],
+  },
+  {
+    slug: "princeton-university",
+    name: "Princeton University",
+    location: "Princeton, USA",
+    country: "USA",
+    price: "$32,600",
+    text: "Founded in 1746, Princeton is one of the Ivy League’s most selective universities, known for close teaching, a strong undergraduate focus and a historic Collegiate Gothic campus.",
+    image: uniPrinceton,
+    facts: [
+      { label: "Founded", value: "1746" },
+      { label: "Study", value: "Bachelor’s, Master’s" },
+      { label: "Applications", value: "Common App" },
+      { label: "Tuition from", value: "$32,600 / year" },
+    ],
+  },
+  {
+    slug: "eth-zurich",
+    name: "ETH Zürich",
+    location: "Zürich, Switzerland",
+    country: "Switzerland",
+    price: "CHF 1,460",
+    text: "Founded in 1855, ETH Zürich is one of Europe’s leading universities for science, technology, engineering and mathematics, with a strong research culture and an international student body.",
+    image: uniEth,
+    facts: [
+      { label: "Founded", value: "1855" },
+      { label: "Study", value: "Bachelor’s, Master’s" },
+      { label: "Applications", value: "Direct" },
+      { label: "Tuition from", value: "CHF 1,460 / year" },
     ],
   },
 ];

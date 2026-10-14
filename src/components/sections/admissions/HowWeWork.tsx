@@ -3,13 +3,14 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/Typography";
 import { curators, workSteps } from "@/content/admissions";
+import { cn } from "@/lib/cn";
 
 const curatorIcons = [Compass, IdentificationCard, UsersThree];
 
 /** Three steps of the admission and the team of three curators behind every child. */
-export function HowWeWork() {
+export function HowWeWork({ className }: { className?: string }) {
   return (
-    <section className="section-y bg-white">
+    <section className={cn("section-y bg-white", className)}>
       <div className="container-page">
         <Reveal>
           <SectionHeading

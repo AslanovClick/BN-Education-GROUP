@@ -1,17 +1,17 @@
-import type { Tier, TierFlow } from "./tiers";
+import type { CompareRow, Tier, TierFlow } from "./tiers";
 
 /**
  * Boarding School Placement — PLACEHOLDER packages. The client hasn’t sent materials yet:
- * names and descriptions follow the existing Smart / Royal cards, prices are "on request".
+ * names and descriptions follow the existing Smart / Royal cards.
  */
 export const boardingTiers: Tier[] = [
   {
     id: "smart-school",
+    tone: "gold",
     name: "Smart School",
-    price: "On request",
     headline: "School selection and complete admission management.",
     meta: ["Start 6–12 months before entry", "Monthly report to parents"],
-    highlights: ["BN assessment of your child", "A shortlist of 5–8 schools", "Applications, tests and interviews", "Visa and relocation advice"],
+    summary: ["BN assessment of your child", "A shortlist of 5–8 schools", "School visits arranged", "Applications and entrance tests", "Interview preparation", "Communication with schools", "Visa and relocation advice"],
     includes: [
       "Family meeting and BN assessment of your child’s potential",
       "A shortlist of 5–8 schools, with the strengths of each explained",
@@ -24,12 +24,12 @@ export const boardingTiers: Tier[] = [
   },
   {
     id: "royal-school",
+    tone: "plum",
     name: "Royal School",
-    price: "On request",
     headline: "Admission plus support throughout the first academic year.",
     meta: ["Start 12+ months before entry", "Monthly report to parents"],
-    highlights: ["Everything in Smart School", "A curator through the first year", "Grades monitored, tutors when needed", "Help with adaptation and travel"],
     intro: "Everything in Smart School, plus:",
+    summary: ["Everything in Smart School", "A curator through the first year", "Grades monitored, tutors when needed", "Adaptation: guardianship and travel", "Parent meetings attended", "Summer programme selection"],
     includes: [
       "A dedicated curator through the first academic year",
       "Grade monitoring and tutors brought in when needed",
@@ -64,4 +64,21 @@ export const boardingFlows: TierFlow[] = [
     ],
     parents: ["A report every month", "Parent meetings attended", "A curator for the first year"],
   },
+];
+
+export const boardingCompare: CompareRow[] = [
+  { label: "Start", values: ["6–12 months before entry", "12+ months before entry"] },
+  { label: "BN assessment of your child", values: [true, true] },
+  { label: "Shortlist of 5–8 schools", values: [true, true] },
+  { label: "School visits and meetings", values: [true, true] },
+  { label: "Applications and entrance tests", values: [true, true] },
+  { label: "Interview preparation", values: [true, true] },
+  { label: "Communication with schools", values: [true, true] },
+  { label: "Visa and relocation advice", values: [true, true] },
+  { label: "Report to parents", values: ["Monthly", "Monthly"] },
+  { label: "Curator through the first year", values: [false, true] },
+  { label: "Grade monitoring, tutors when needed", values: [false, true] },
+  { label: "Adaptation: guardianship and travel", values: [false, true] },
+  { label: "Parent meetings attended", values: [false, true] },
+  { label: "Summer programme selection", values: [false, true] },
 ];

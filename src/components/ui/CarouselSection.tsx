@@ -17,6 +17,11 @@ type Props = {
   className?: string;
   /** Width classes for each slide; defaults to the standard 414px card. */
   itemClassName?: string;
+  /**
+   * `split` — title, lead and arrows in one row (default).
+   * `end`   — lead flush with the right edge of the track (as on Boarding Schools); arrows move under the track.
+   */
+  header?: "split" | "end";
   children: ReactNode;
 };
 
@@ -34,6 +39,7 @@ export function CarouselSection({
   label,
   className,
   itemClassName = DEFAULT_ITEM,
+  header = "split",
   children,
 }: Props) {
   const trackRef = useRef<HTMLUListElement>(null);
@@ -86,17 +92,27 @@ export function CarouselSection({
 
   return (
     <section id={id} aria-label={typeof title === "string" ? title : undefined} className={cn("section-y overflow-hidden", className)}>
+{header === "end" ? (
+        <Reveal className="container-page flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <div>
+            <Eyebrow>{eyebrow}</Eyebrow>
+            <h2 className="mt-3 text-h2 text-balance text-fg">{title}</h2>
+          </div>
+          <div className="max-w-[620px] text-lead text-pretty text-fg-muted lg:pb-1">{description}</div>
+        </Reveal>
+      ) : (
       <Reveal className="container-page grid items-end gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)_auto]">
-        <div>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="mt-3 text-h2 text-balance text-fg">{title}</h2>
-        </div>
-        <div className="max-w-[640px] text-lead text-pretty text-fg-muted lg:pb-1">{description}</div>
-        <div className={cn("hidden gap-3 md:flex", hideControls && "md:hidden")}>
-          <IconButton icon={ArrowLeft} label="Previous" onClick={() => scrollBy(-1)} disabled={edges.start} />
-          <IconButton icon={ArrowRight} label="Next" onClick={() => scrollBy(1)} disabled={edges.end} />
-        </div>
-      </Reveal>
+          <div>
+            <Eyebrow>{eyebrow}</Eyebrow>
+            <h2 className="mt-3 text-h2 text-balance text-fg">{title}</h2>
+          </div>
+          <div className="max-w-[640px] text-lead text-pretty text-fg-muted lg:pb-1">{description}</div>
+          <div className={cn("hidden gap-3 md:flex", hideControls && "md:hidden")}>
+            <IconButton icon={ArrowLeft} label="Previous" onClick={() => scrollBy(-1)} disabled={edges.start} />
+            <IconButton icon={ArrowRight} label="Next" onClick={() => scrollBy(1)} disabled={edges.end} />
+          </div>
+        </Reveal>
+      )}
 
       <Stagger
         as="ul"
@@ -113,6 +129,13 @@ export function CarouselSection({
           </StaggerItem>
         ))}
       </Stagger>
+
+      {header === "end" && (
+        <div className={cn("container-page -mt-2 hidden justify-end gap-3 md:flex", hideControls && "md:hidden")}>
+          <IconButton icon={ArrowLeft} label="Previous" onClick={() => scrollBy(-1)} disabled={edges.start} />
+          <IconButton icon={ArrowRight} label="Next" onClick={() => scrollBy(1)} disabled={edges.end} />
+        </div>
+      )}
 
       {/* Mobile pagination — arrows are hidden below md, swiping is the main control there */}
       {count > 1 && (

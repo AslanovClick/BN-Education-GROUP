@@ -107,12 +107,9 @@ export function TierFlowTabs({ tiers, flows }: { tiers: Tier[]; flows: TierFlow[
                 ))}
               </ul>
               <div className="mt-6 border-t border-ink-800/8 pt-5">
-                <p className="flex items-baseline gap-2 text-ink-800">
-                  <span className="text-2xl font-bold tracking-[-0.02em]">{tier.price}</span>
-                  {tier.priceNote && <span className="text-body-sm text-muted">{tier.priceNote}</span>}
-                </p>
+                <p className="text-lg font-bold text-ink-800">{tier.name}</p>
                 <Button href={routes.consultation} size="md" arrow className="mt-4 w-full">
-                  Discuss {tier.name}
+                  Request a price
                 </Button>
               </div>
             </aside>

@@ -1,14 +1,14 @@
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { About } from "@/components/sections/About";
-import { Approach } from "@/components/sections/Approach";
+import { AcademicCentre } from "@/components/sections/AcademicCentre";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Events } from "@/components/sections/Events";
 import { Hero } from "@/components/sections/Hero";
 import { PartnersStrip } from "@/components/sections/PartnersStrip";
 import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
-import { StoriesTeaser } from "@/components/sections/stories/StoriesTeaser";
+import { UniversitiesCarousel } from "@/components/sections/schools/UniversitiesCarousel";
 
 export default function HomePage() {
   return (
@@ -18,11 +18,11 @@ export default function HomePage() {
         <Hero />
         <PartnersStrip />
         <Services />
-        <Approach />
+        <AcademicCentre />
         <Process />
         <About />
         <Events />
-        <StoriesTeaser />
+        <UniversitiesCarousel className="bg-white" />
         <CtaBanner />
       </main>
       <Footer />

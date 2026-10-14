@@ -6,13 +6,12 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Approach } from "@/components/sections/Approach";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { PartnersStrip } from "@/components/sections/PartnersStrip";
-import { Process } from "@/components/sections/Process";
 import { Resources } from "@/components/sections/process/Resources";
 import { routes } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Our Process",
-  description: "A clear five-step process — from the first conversation to ongoing support throughout your child’s educational journey.",
+  description: "Child first, school second — the principles behind every recommendation, and documents to support your application journey.",
 };
 
 export default function ProcessPage() {
@@ -24,14 +23,13 @@ export default function ProcessPage() {
           crumbs={[{ label: "Home", href: routes.home }, { label: "Process" }]}
           title={
             <>
-              A clear <em>five-step process</em>
+              How We <em>Work</em>
             </>
           }
-          description="From the first conversation to ongoing support throughout your child’s educational journey."
+          description="Child first, school second — the principles behind every recommendation, and the documents to support your application journey."
           image={heroImage}
         />
         <PartnersStrip />
-        <Process title="Our Process" />
         <Approach />
         <Resources />
         <CtaBanner />

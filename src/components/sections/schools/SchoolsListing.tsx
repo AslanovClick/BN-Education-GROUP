@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { InstitutionCard } from "@/components/cards/InstitutionCard";
 import { EASE_OUT, Reveal } from "@/components/motion/Reveal";
 import { chipClass } from "@/components/ui/chip";
-import { SplitHeading } from "@/components/ui/Typography";
+import { Eyebrow } from "@/components/ui/Typography";
 import { schools } from "@/content/schools";
 
 const countries = ["All", ...Array.from(new Set(schools.map((s) => s.country)))];
@@ -18,18 +18,16 @@ export function SchoolsListing() {
   return (
     <section id="boarding-schools" className="section-y bg-sand-50">
       <div className="container-page">
-        <Reveal>
-          <SplitHeading
-            eyebrow="Our selection"
-            title="Boarding Schools"
-            description={
-              <p>
-                We start not with a list of schools, but with your child. After the assessment we present 5–8 carefully
-                selected schools and explain the strengths and specifics of each — these are some of the schools families
-                choose with us.
-              </p>
-            }
-          />
+        {/* Copy sits flush with the right edge of the card grid */}
+        <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <div>
+            <Eyebrow>Our selection</Eyebrow>
+            <h2 className="mt-3 text-h2 text-balance text-fg">Boarding Schools</h2>
+          </div>
+          <p className="max-w-[600px] text-lead text-pretty text-fg-muted lg:pb-1">
+            These are examples of the schools our families choose. For every child, we select the right school
+            individually.
+          </p>
         </Reveal>
 
         <Reveal delay={0.05} className="mt-8 lg:mt-10">

@@ -14,7 +14,6 @@ import { routes } from "@/content/site";
 type Line = {
   title: string;
   icon: PhosphorIcon;
-  price: string;
   text: string;
   tiers: string[];
   href: string;
@@ -24,7 +23,6 @@ const lines: Line[] = [
   {
     title: "University Admissions",
     icon: GraduationCap,
-    price: "from €5,000",
     text: "Bachelor’s and Master’s in the UK, the US and Europe — from the admissions officer audit to enrolment.",
     tiers: [selectUni.name, ...admissionTiers.map((t) => t.name)],
     href: routes.universityAdmissions,
@@ -32,7 +30,6 @@ const lines: Line[] = [
   {
     title: "Academic Support",
     icon: BookOpenText,
-    price: "from €6,000 / year",
     text: "A dedicated curator through the school year, control of grades and a full report for you every month.",
     tiers: academicTiers.map((t) => t.name.replace(" Academic Support", "")),
     href: routes.academicSupport,
@@ -40,7 +37,6 @@ const lines: Line[] = [
   {
     title: "Boarding School Placement",
     icon: Student,
-    price: "On request",
     text: "A shortlist of 5–8 schools chosen around your child, and complete management of the admission.",
     tiers: boardingTiers.map((t) => t.name),
     href: routes.boardingSchools,
@@ -79,7 +75,6 @@ export function Packages() {
                 className="text-gold-500 transition-transform duration-500 ease-out-soft group-hover:scale-110"
               />
               <h3 className="mt-6 text-2xl font-bold leading-tight text-white">{line.title}</h3>
-              <p className="mt-2 text-lg font-semibold text-gold-500">{line.price}</p>
               <p className="mt-3 text-body text-white/80">{line.text}</p>
               <ul className="mt-5 flex flex-wrap gap-1.5">
                 {line.tiers.map((t) => (

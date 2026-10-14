@@ -6,14 +6,14 @@ import { PageHero } from "@/components/layout/PageHero";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { PartnersStrip } from "@/components/sections/PartnersStrip";
 import { SchoolsListing } from "@/components/sections/schools/SchoolsListing";
-import { PartnerInstitutions } from "@/components/sections/services/PartnerInstitutions";
+import { UniversitiesCarousel } from "@/components/sections/schools/UniversitiesCarousel";
 import { Programmes } from "@/components/sections/services/Programmes";
 import { routes } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Schools & Programmes",
   description:
-    "Boarding schools, summer programmes and partner universities in the UK, Switzerland, the US and beyond — chosen around your child.",
+    "Boarding schools, summer programmes and the universities our students were admitted to — always chosen around your child.",
 };
 
 export default function SchoolsPage() {
@@ -28,13 +28,13 @@ export default function SchoolsPage() {
               Schools & <em>Programmes</em>
             </>
           }
-          description="Boarding schools, summer programmes and leading universities in the UK, Switzerland, the US and beyond — always chosen around your child, never from a list."
+          description="Boarding schools, summer programmes and the universities our students go on to — in the UK, Switzerland, the US and beyond, always chosen around your child."
           image={heroImage}
         />
         <PartnersStrip />
         <SchoolsListing />
         <Programmes className="bg-white" />
-        <PartnerInstitutions />
+        <UniversitiesCarousel />
         <CtaBanner />
       </main>
       <Footer />

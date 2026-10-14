@@ -1,6 +1,7 @@
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { CountUp } from "@/components/ui/CountUp";
 import { Eyebrow } from "@/components/ui/Typography";
+import { cn } from "@/lib/cn";
 
 type Stat = { value: number; suffix: string; label: string };
 
@@ -10,14 +11,16 @@ export function Manifesto({
   title,
   text,
   stats,
+  className,
 }: {
   eyebrow: string;
   title: string;
   text: string;
   stats: readonly Stat[];
+  className?: string;
 }) {
   return (
-    <section className="section-y bg-sand-50">
+    <section className={cn("section-y bg-sand-50", className)}>
       <div className="container-page">
         {/* Same three-column grid as the figures below, so the text starts on the third rule */}
         <Reveal className="grid gap-6 lg:grid-cols-3 lg:items-end lg:gap-10">

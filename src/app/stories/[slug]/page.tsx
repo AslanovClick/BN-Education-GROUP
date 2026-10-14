@@ -8,7 +8,7 @@ import { Header } from "@/components/layout/Header";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { CtaBanner } from "@/components/sections/CtaBanner";
-import { StoryCard } from "@/components/sections/stories/StoryParts";
+import { PlayBadge, StoryCard } from "@/components/sections/stories/StoryParts";
 import { TextLink } from "@/components/ui/TextLink";
 import { Eyebrow } from "@/components/ui/Typography";
 import { slugify, type Block } from "@/content/articles";
@@ -45,7 +45,9 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
     { label: "Age", value: story.age.replace(/^Ages? /, "") },
     { label: "Route", value: story.route },
     { label: "Service", value: story.service.label },
-    { label: "Reading time", value: story.readingTime.replace(" read", "") },
+    story.video
+      ? { label: "Format", value: `Video · ${story.readingTime.replace(" video", "")}` }
+      : { label: "Reading time", value: story.readingTime.replace(" read", "") },
   ];
   const more = stories.filter((s) => s !== story).slice(0, 3);
 
@@ -63,7 +65,7 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
         <section className="section-y bg-white">
           <div className="container-page">
             <Reveal>
-              <div className="relative aspect-[16/9] overflow-hidden rounded-md bg-sand-100 md:aspect-[21/9]">
+              <div className="group/card relative aspect-[16/9] overflow-hidden rounded-md bg-sand-100 md:aspect-[21/9]">
                 <Image
                   src={story.image}
                   alt=""
@@ -73,6 +75,8 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
                   placeholder="blur"
                   className="object-cover object-[50%_35%]"
                 />
+                {/* Video stories: play button on the main photo (the film is added when it arrives) */}
+                {story.video && <PlayBadge size="lg" />}
               </div>
               <dl className="mt-6 grid grid-cols-2 gap-y-4 border-b border-line pb-6 sm:grid-cols-4">
                 {facts.map((f, i) => (

@@ -1,7 +1,7 @@
 /** Site-wide routes and navigation. Pages that aren't designed yet render the 404 page. */
 
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
-import { BookOpenText, ChalkboardTeacher, GraduationCap, Student } from "@phosphor-icons/react/ssr";
+import { BookOpenText, GraduationCap, Student } from "@phosphor-icons/react/ssr";
 
 export const routes = {
   home: "/",
@@ -25,7 +25,7 @@ export const routes = {
 export type NavChild = { label: string; href: string; text: string; icon: PhosphorIcon };
 export type NavItem = { label: string; href: string; children?: NavChild[] };
 
-/** Service pages listed in the header's Services dropdown. */
+/** Service pages listed in the header's Services dropdown (Tutors has its own top-level item). */
 export const serviceNav: NavChild[] = [
   {
     label: "University Admissions",
@@ -35,13 +35,13 @@ export const serviceNav: NavChild[] = [
   },
   { label: "Academic Support", href: routes.academicSupport, text: "A dedicated curator throughout the school year", icon: BookOpenText },
   { label: "Boarding Schools", href: routes.boardingSchools, text: "Choosing the school and managing admission", icon: Student },
-  { label: "Academic Centre & Tutors", href: routes.academicCentre, text: "500+ tutors from the US and UK", icon: ChalkboardTeacher },
 ];
 
 export const mainNav: NavItem[] = [
   { label: "Home", href: routes.home },
   { label: "Services", href: routes.services, children: serviceNav },
   { label: "Schools", href: routes.schools },
+  { label: "Tutors", href: routes.academicCentre },
   { label: "Process", href: routes.process },
   { label: "Stories", href: routes.stories },
   { label: "Events", href: routes.events },

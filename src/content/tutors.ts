@@ -91,3 +91,12 @@ export const tutorProfiles: TutorProfile[] = [
 ];
 
 export const tutorNote = "Individual tutor profiles are coming soon.";
+
+/** Principles of the Academic Centre (homepage block). */
+export const centrePrinciples = [
+  { title: "Teaching today", text: "Current teachers at leading universities and schools — not former ones." },
+  { title: "Matched to your child", text: "Chosen for the subject and for how well they work with young people." },
+  { title: "Clear goals", text: "The curator sets targets for every learning block." },
+  { title: "Results you can see", text: "A progress report after each block of lessons." },
+  { title: "One-to-one, online", text: "Lessons fitted around your child’s schedule and time zone." },
+] as const;

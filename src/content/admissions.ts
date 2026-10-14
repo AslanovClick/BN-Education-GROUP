@@ -39,11 +39,11 @@ const IVY_NOTE = "We apply to the Ivy League if the profile is confirmed by the 
 export const admissionTiers: Tier[] = [
   {
     id: "smart-uni",
+    tone: "gold",
     name: "Smart Uni",
-    price: "€10,000",
     headline: "5 universities via UCAS + 2 in Europe",
     meta: ["Start 3–6 months before applying", "Monthly report to parents"],
-    highlights: ["Audit by a current admissions officer", "Strategy, essays and documents", "Visa and relocation advice", "1 partner university as insurance"],
+    summary: ["Admissions officer audit", "Strategy and deadline calendar", "Essay development", "Documents prepared and submitted", "Summer programme selection*", "Visa and relocation advice", "A team of three curators", "1 partner university as insurance"],
     includes: [
       "Audit by a current admissions officer",
       "Strategy and deadline calendar",
@@ -58,12 +58,12 @@ export const admissionTiers: Tier[] = [
   },
   {
     id: "royal-uni",
+    tone: "plum",
     name: "Royal Uni",
-    price: "€20,000",
     headline: "Up to 8 universities in the US, UK and Europe, including the Ivy League*",
     meta: ["Start 2 years before university", "Monthly report to parents"],
-    highlights: ["Everything in Smart Uni", "Interview preparation and scholarships", "Help with accommodation", "1 year of academic support at school"],
     intro: "Everything in Smart Uni, plus:",
+    summary: ["Everything in Smart Uni", "Interview preparation", "University scholarship applications", "Help with accommodation", "2 partner universities as insurance", "1 year of school support"],
     includes: [
       "Interview preparation",
       "Applications to university scholarship programmes",
@@ -79,12 +79,12 @@ export const admissionTiers: Tier[] = [
   },
   {
     id: "royal-signature-uni",
+    tone: "ink",
     name: "Royal Signature Uni",
-    price: "€30,000",
     headline: "Up to 12 universities, including the Ivy League* and other top universities",
     meta: ["Start 2 years before university", "Monthly report to parents", "5 families a year"],
-    highlights: ["Everything in Royal Uni", "Monthly meetings with Oksana Chmykhalo", "Applicant profile: research, olympiads, portfolio", "2 years of academic support at school"],
     intro: "Everything in Royal Uni, plus:",
+    summary: ["Everything in Royal Uni", "Monthly meetings with Oksana", "Applicant profile and portfolio**", "2 years of school support", "Tutor selection and supervision", "A plan kept on pace"],
     includes: [
       "Personal work with Oksana Chmykhalo: a meeting with the child and parents once a month",
       {
@@ -189,20 +189,21 @@ export const admissionFlows: TierFlow[] = [
 
 export const selectUni = {
   name: "Select Uni",
-  price: "from €5,000",
   title: "If you need one or two universities",
   text: "The full cycle — diagnostics, strategy, essays, documents, visa and a curator until enrolment. Just for fewer universities.",
-  prices: [
-    { label: "1 university", value: "€5,000" },
-    { label: "2 universities", value: "€7,000" },
-    { label: "Each additional", value: "€2,000" },
-    { label: "1 university from the top list", value: "€8,000", highlight: true },
+  options: [
+    { label: "1 university", text: "The full cycle for a single application" },
+    { label: "2 universities", text: "Two applications under one strategy" },
+    { label: "Each additional university", text: "Added to the same plan at any point" },
+    {
+      label: "1 university from the top list",
+      text: "Oxford, Cambridge, the Ivy League — entrance tests, interviews and several essay drafts are added",
+      highlight: true,
+    },
   ],
-  note: "Oxford, Cambridge, the Ivy League. Entrance tests, interviews and several essay drafts are added.",
 };
 
 export const admissionCompare: CompareRow[] = [
-  { label: "Price", values: ["€10,000", "€20,000", "€30,000"] },
   { label: "Start", values: ["3–6 months before applying", "2 years before university", "2 years before university"] },
   { label: "Universities", values: ["5 UCAS + 2 in Europe", "Up to 8", "Up to 12"] },
   { label: "Countries", values: ["UK and Europe", "US, UK, Europe", "Any, as you wish"] },

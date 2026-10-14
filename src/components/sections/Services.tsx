@@ -30,10 +30,11 @@ export function Services({ id = "services", className, hideLinkTo }: Props) {
           </p>
         </Reveal>
 
-        <Stagger className="mt-8 grid gap-4 md:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-5">
-          {services.map((service) => (
-            <StaggerItem key={service.title}>
-              <ServiceTile service={service} linked={service.href !== hideLinkTo} />
+        {/* Equal rows, tones alternating white / warm in a checkerboard */}
+        <Stagger className="mt-8 grid auto-rows-fr gap-4 md:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-5">
+          {services.map((service, i) => (
+            <StaggerItem key={service.title} className="h-full">
+              <ServiceTile service={service} linked={service.href !== hideLinkTo} warm={i % 2 === 1} />
             </StaggerItem>
           ))}
         </Stagger>

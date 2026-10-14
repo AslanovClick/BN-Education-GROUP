@@ -5,7 +5,7 @@ import rightSchoolImage from "@/assets/images/stories/right-school.jpg";
 import medicineImage from "@/assets/images/stories/medicine.jpg";
 import readingImage from "@/assets/images/stories/reading.jpg";
 import portfolioImage from "@/assets/images/stories/portfolio.jpg";
-import relocationImage from "@/assets/images/stories/relocation.jpg";
+import videoImage from "@/assets/images/stories/video-first-term.jpg";
 import { routes } from "./site";
 
 /** "Our Stories" — client cases. Names, photos and identifying details are never published. */
@@ -37,6 +37,8 @@ export type Story = {
   closing: string[];
   /** Placeholder card — links to the published story until its own text exists. */
   placeholder?: boolean;
+  /** The story is told on video — the card shows a play button over the photo. */
+  video?: boolean;
 };
 
 const backRow: Story = {
@@ -132,26 +134,57 @@ const placeholders: Omit<Story, "quote" | "readingTime" | "sections" | "closing"
     image: portfolioImage,
     placeholder: true,
   },
-  {
-    title: "Two Countries, One Plan",
-    excerpt:
-      "A new job abroad meant a move within months. We matched both children with schools in the new country and kept their curricula aligned, so neither lost a step.",
-    age: "Ages 12 and 14",
-    route: "Switzerland → UK",
-    service: { label: "Boarding Schools", href: routes.boardingSchools },
-    situations: ["Moving to another country", "Choosing a boarding school"],
-    image: relocationImage,
-    placeholder: true,
-  },
 ];
+
+/**
+ * Video story — its own page with a play button on the main photo. The film itself is a
+ * PLACEHOLDER until the client sends it; the text below accompanies the video.
+ */
+const firstTerm: Story = {
+  slug: "first-term-in-her-own-words",
+  title: "First Term, in Her Own Words",
+  excerpt:
+    "A short film from a family we guided through a move to a UK boarding school: the first term, told by their daughter — new friends, new subjects and finding her place.",
+  age: "Age 13",
+  route: "Spain → UK",
+  service: { label: "Boarding Schools", href: routes.boardingSchools },
+  situations: ["Moving to another country", "Choosing a boarding school"],
+  image: videoImage,
+  video: true,
+  quote: { text: "I thought I would be the new girl for a year. It took about three weeks.", source: "From the film" },
+  readingTime: "4 min video",
+  sections: [
+    {
+      label: "Where the family started",
+      paragraphs: [
+        "A new job in London meant the family had to move within months. Their daughter was leaving her friends, her language and a school she loved — and she was not sure she wanted to go.",
+      ],
+    },
+    {
+      label: "What we did",
+      paragraphs: [
+        "We looked for a school that would feel like a community, not just a timetable: small boarding houses, a strong languages department and staff who check in every day.",
+        "We visited three schools together. She chose the last one herself.",
+      ],
+    },
+    {
+      label: "Her first term",
+      paragraphs: [
+        "In the film she talks about the first weeks — homesick evenings, a housemistress who noticed, and the day she realised she had friends. By December she was helping new girls settle in.",
+      ],
+    },
+  ],
+  closing: ["Every child is talented.", "The right place lets it show."],
+};
 
 export const featuredStory = backRow;
 
 export const stories: Story[] = [
   backRow,
+  firstTerm,
   ...placeholders.map((p) => ({ ...backRow, ...p, slug: backRow.slug })),
 ];
 
 export const storyHref = (slug: string) => `${routes.stories}/${slug}`;
-export const publishedStories = [backRow];
+export const publishedStories = [backRow, firstTerm];
 export const findStory = (slug: string) => publishedStories.find((s) => s.slug === slug);

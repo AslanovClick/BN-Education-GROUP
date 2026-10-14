@@ -4,12 +4,12 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { HowItWorksSection } from "@/components/packages/TierSections";
+import { CompareSection, HowItWorksSection } from "@/components/packages/TierSections";
 import { TiersSection } from "@/components/packages/TiersSection";
 import { FirstMeetingCta } from "@/components/sections/CtaBanner";
 import { SchoolsTeaser } from "@/components/sections/schools/SchoolsTeaser";
 import { Eyebrow } from "@/components/ui/Typography";
-import { boardingFlows, boardingTiers } from "@/content/boarding";
+import { boardingCompare, boardingFlows, boardingTiers } from "@/content/boarding";
 import { routes } from "@/content/site";
 import { OtherServices } from "@/components/sections/Services";
 
@@ -45,7 +45,14 @@ export default function BoardingSchoolsPage() {
           image={heroImage}
         />
 
-        <section className="section-y bg-white">
+
+        <TiersSection
+          title="Two Levels of Support"
+          description="Choose whether we manage the admission, or stay with your child through the first academic year as well."
+          tiers={boardingTiers}
+        />
+        <CompareSection tiers={boardingTiers} rows={boardingCompare} className="bg-white" />
+        <section className="section-y bg-sand-50">
           <div className="container-page">
             {/* Three-column grid matching the figures: the text starts on the second rule */}
             <Reveal className="grid gap-5 lg:grid-cols-3 lg:gap-10">
@@ -69,16 +76,11 @@ export default function BoardingSchoolsPage() {
             </Stagger>
           </div>
         </section>
-
-        <TiersSection
-          title="Two Levels of Support"
-          description="Choose whether we manage the admission, or stay with your child through the first academic year as well."
-          tiers={boardingTiers}
-        />
         <HowItWorksSection
           tiers={boardingTiers}
           flows={boardingFlows}
           description="From getting to know your child to their first term at the new school."
+          className="bg-white"
         />
         <SchoolsTeaser />
         <OtherServices current={routes.boardingSchools} />

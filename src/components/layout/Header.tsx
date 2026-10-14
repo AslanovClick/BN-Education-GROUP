@@ -15,7 +15,12 @@ import { navLinkClass } from "./navStyles";
 import { ServicesMenu } from "./ServicesMenu";
 import { useSurfaceBelow } from "./useSurfaceBelow";
 
-const isActive = (href: string, pathname: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+const isActive = (href: string, pathname: string) => {
+  if (href === "/") return pathname === "/";
+  // Tutors (the Academic Centre) has its own item, so it doesn't also light up Services
+  if (href === routes.services && pathname.startsWith(routes.academicCentre)) return false;
+  return pathname.startsWith(href);
+};
 
 /**
  * Fixed, static header. At the very top it's transparent over the hero (as in the design);
