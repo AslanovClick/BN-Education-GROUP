@@ -19,8 +19,8 @@ export const advisor = {
 export const meeting = {
   durationMin: 45,
   format: "Video call",
-  /** Placeholder until a real booking backend issues links. */
-  link: "https://meet.bnglobal.net/consultation",
+  /** Placeholder on a reserved example domain until a real meeting link exists. */
+  link: "https://meet.example.com/bn-consultation",
   /** Office timezone the slots are defined in. */
   officeTz: "Europe/Zurich",
   /** Bookable start times, office time (HH:MM). */

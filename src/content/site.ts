@@ -61,9 +61,9 @@ export const languages = [
 export type LanguageCode = (typeof languages)[number]["code"];
 
 export const contact = {
-  email: "ceo@bnglobal.net",
-  phone: "+38 (095) 381-88-88",
-  phoneHref: "tel:+380953818888",
+  email: "privacy@bngroup.ch",
+  phone: "+41 79 706 90 90",
+  phoneHref: "tel:+41797069090",
   hours: "Mon – Fri: 9:00 – 18:00 EET",
   instagram: "https://www.instagram.com/bn_educationgroup/",
   facebook: "https://www.facebook.com/bneducationgroup?ref=br_rs",

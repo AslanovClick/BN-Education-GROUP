@@ -1,6 +1,6 @@
 /**
  * Privacy Policy — text from "Privacy_Policy_BN_Education_Group_GmbH_Asters_WW_edits_Switzerland.docx"
- * (all tracked changes accepted). Inline text understands `**bold**`, `[label](#anchor)` and e-mail addresses.
+ * (all tracked changes accepted), wording kept exactly as in the document. Inline text understands `**bold**`, `[label](#anchor)` and e-mail addresses.
  *
  * Values that were still placeholders in the source document are kept together in `policyMeta`
  * and in the retention periods below, so they're easy to confirm or change.
@@ -24,7 +24,7 @@ import {
 export const policyMeta = {
   company: "BN Education Group GmbH",
   address: "Seeblick 1, 6330 Cham, Switzerland",
-  email: "privacy@bneducation.ch",
+  email: "privacy@bngroup.ch",
   /** Source document: "Last Updated: [Date]" */
   lastUpdated: "7 December 2026",
 } as const;
@@ -56,7 +56,7 @@ export const policySections: PolicySection[] = [
       {
         type: "note",
         title: "EU Representative (if applicable)",
-        text: "When we process personal data of persons who are in the EU/EEA in relation to offering services to them or monitoring their behaviour, and an EU representative is required under Article 27 GDPR, the appointed representative’s details will be published here.",
+        text: "When we process personal data of persons who are in the EU/EEA in relation to the offering services to them or monitoring their behaviour, and an EU representative is required under Article 27 GDPR, the appointed representative’s details will be published here.",
       },
     ],
   },
@@ -151,7 +151,7 @@ export const policySections: PolicySection[] = [
             title: "Consultation & Application Management",
             text: "To assess your requirements, compile a profile, including using AI-assisted tools, and present your child to the target school(s) you select.",
             basis:
-              "Pre-contractual measures (Art. 6(1)(b) GDPR) or Legitimate Interest (Art. 6(1)(f) GDPR) in providing educational consultancy services efficiently and effectively, including assessing educational opportunities, preparing prospective students’ profiles, and facilitating educational placement.",
+              "Pre-contractual measures (Art. 6(1)(b)GDPR) or Legitimate Interest (Art. 6(1)(f) GDPR) in providing educational consultancy services efficiently and effectively, including assessing educational opportunities, preparing prospective students profiles, and facilitating educational placement.",
           },
           {
             title: "Child Welfare Assessment",
@@ -189,15 +189,15 @@ export const policySections: PolicySection[] = [
           },
           {
             title: "Marketing Communications",
-            text: "To send marketing and advertising messages about our services, promotions, terms of cooperation, etc., as well as to include your information in the advertising mailing list database.",
+            text: "To send marketing and advertising messages about our services, promotions, terms of cooperation, etc, as well as to include your information in the advertising mailing list database.",
             basis:
               "Consent (Art. 6(1)(a) GDPR) or Legitimate Interest (Art. 6(1)(f) GDPR) in promoting our educational consultancy services and developing our customer database by informing you about new services, educational programs, and related opportunities.",
           },
           {
-            title: "Obtaining Visas and Travel Documents",
+            title: "Obtaining visas and travel documents",
             text: "To provide assistance in obtaining visas and travel documents.",
             basis:
-              "Contractual necessity (Art. 6(1)(b) GDPR) or Legitimate Interest (Art. 6(1)(f) GDPR) in coordinating applications, checking document completeness, arranging submission of applications and supporting documents to relevant visa application centres or other competent authorities.",
+              "Contractual necessity Art. 6(1)(b) GDPR) or Legitimate Interest (Art. 6(1)(f) GDPR) in coordinating applications, checking document completeness, arranging submission of applications and supporting documents to relevant visa application centres or other competent authorities.",
           },
         ],
       },
@@ -264,7 +264,7 @@ export const policySections: PolicySection[] = [
         items: [
           {
             lead: "From Switzerland",
-            text: "If the target school is located outside Switzerland in countries recognised by Switzerland as providing an adequate level of data protection (e.g., in the EU or UK), we transfer data to that school without additional transfer safeguards. Where transfers go to other third countries (e.g., the USA) without an adequate level of data protection, appropriate safeguards will be implemented such as standard contractual clauses or other legally recognised transfer mechanism.",
+            text: "If the target school is located outside Switzerland in countries recognised by Switzerland as providing an adequate level of data protection (e.g., in the EU or UK), we transfer data to that school without additional transfer safeguards. Where transfers go to other third countries (e.g., in die USA) without an adequate level of data protection, appropriate safeguards will be implemented such as standard contractual clauses or other legally recognised transfer mechanism.",
           },
           {
             lead: "To Switzerland",
@@ -351,7 +351,7 @@ export const policySections: PolicySection[] = [
       },
       {
         type: "p",
-        text: "We in principle do not use solely automated decision-making (including profiling) to determine admission outcomes. Any school placement decision involves human review by our consultants and the school’s admissions team. As far as decisions are, exceptionally, exclusively automated and lead to a negative legal consequence for you or otherwise significantly impair you (“automated individual decisions”), we will inform you accordingly. In this case, you may state your position and request that a natural person review the relevant decision.",
+        text: "We in principle do not use solely automated decision-making (including profiling) to determine admission outcomes. Any school placement decision involves human review by our consultants and the school’s admissions team. As far as decisions are, exceptionally, exclusively automated and lead to a negative legal consequence for you or otherwise significantly impairs you (“automated individual decisions”), we will inform you accordingly. In this case, you may state your position and request that a natural person review the relevant decision.",
       },
     ],
   },

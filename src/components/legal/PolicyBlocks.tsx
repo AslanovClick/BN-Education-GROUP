@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { Buildings, EnvelopeSimple, ShieldCheck } from "@phosphor-icons/react/ssr";
+import { Buildings, EnvelopeSimple, Phone, ShieldCheck } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { policyMeta, type LeadItem, type PolicyBlock } from "@/content/privacy";
+import { contact } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 const linkClass =
@@ -44,7 +45,7 @@ export function Rich({ text }: { text: string }) {
 
 /** Legal bases: keep each "Art. 6(1)(f) GDPR" reference on one line and make it easy to spot. */
 function Basis({ text }: { text: string }) {
-  const parts = text.split(/(Art\. \d+\(\d\)\([a-z]\) GDPR)/g);
+  const parts = text.split(/(Art\. \d+\(\d\)\([a-z]\) ?GDPR)/g);
   return (
     <>
       {parts.map((part, i) =>
@@ -93,10 +94,16 @@ export function PolicyBlocks({ blocks }: { blocks: PolicyBlock[] }) {
                 <div className="text-base leading-relaxed">
                   <p className="text-lg font-bold text-ink-800">{policyMeta.company}</p>
                   <p className="mt-1">{policyMeta.address}</p>
-                  <a href={`mailto:${policyMeta.email}`} className={cn(linkClass, "mt-1 inline-flex items-center gap-2")}>
-                    <Icon icon={EnvelopeSimple} size={16} />
-                    {policyMeta.email}
-                  </a>
+                  <div className="mt-1 flex flex-col items-start gap-1">
+                    <a href={`mailto:${policyMeta.email}`} className={cn(linkClass, "inline-flex items-center gap-2")}>
+                      <Icon icon={EnvelopeSimple} size={16} />
+                      {policyMeta.email}
+                    </a>
+                    <a href={contact.phoneHref} className={cn(linkClass, "inline-flex items-center gap-2")}>
+                      <Icon icon={Phone} size={16} />
+                      {contact.phone}
+                    </a>
+                  </div>
                 </div>
               </div>
             );
