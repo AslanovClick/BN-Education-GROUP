@@ -95,6 +95,7 @@ export default function PrivacyPage() {
                   >
                     <span className="text-gold-700">{i + 1}.</span> {section.title}
                   </h2>
+                  {section.titleNote && <p className="mt-2 text-lead font-medium text-subtle">{section.titleNote}</p>}
                   <PolicyBlocks blocks={section.blocks} />
                 </section>
               ))}

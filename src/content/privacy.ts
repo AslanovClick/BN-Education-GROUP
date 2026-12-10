@@ -44,7 +44,13 @@ export type PolicyBlock =
   | { type: "transfers"; items: { lead: string; text: string }[] }
   | { type: "contact"; text: string };
 
-export type PolicySection = { id: string; title: string; blocks: PolicyBlock[] };
+export type PolicySection = {
+  id: string;
+  title: string;
+  /** Quieter remark shown after the heading (not in the section menu). */
+  titleNote?: string;
+  blocks: PolicyBlock[];
+};
 
 export const policySections: PolicySection[] = [
   {
@@ -143,6 +149,7 @@ export const policySections: PolicySection[] = [
   {
     id: "purposes",
     title: "Purposes and Legal Basis for Processing",
+    titleNote: "(required under GDPR)",
     blocks: [
       {
         type: "purposes",
